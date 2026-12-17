@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LibraryLookup – Find books in seconds</title>
+  <meta name="description" content="Search the campus library catalogue, check availability and reserve books – works offline.">
+  <meta name="theme-color" content="#0f3460">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LibraryLookup">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to results</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="36" height="36">
+        <div>
+          <h1>LibraryLookup</h1>
+          <p>Central Library Catalogue</p>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <span id="netStatus" class="pill pill--online" role="status" aria-live="polite">Online</span>
+        <button id="installBtn" class="btn btn--ghost" hidden>Install app</button>
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.5 0-.9-.1-1.4A5.5 5.5 0 0 1 13.4 3.1C13 3 12.5 3 12 3z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h2>What would you like to read today?</h2>
+      <form id="searchForm" class="search" role="search" autocomplete="off">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search by title, author, ISBN or subject…" aria-label="Search books" enterkeyhint="search">
+        <button type="button" id="clearQ" class="icon-btn" aria-label="Clear search" hidden>✕</button>
+      </form>
+
+      <div class="filters">
+        <label>Category
+          <select id="category"></select>
+        </label>
+        <label>Sort by
+          <select id="sort">
+            <option value="relevance">Relevance</option>
+            <option value="title">Title (A–Z)</option>
+            <option value="author">Author (A–Z)</option>
+            <option value="year">Newest first</option>
+            <option value="availability">Most available</option>
+          </select>
+        </label>
+        <label class="check">
+          <input type="checkbox" id="availOnly"> Available now
+        </label>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tabCatalog" class="tab is-active" aria-selected="true" data-view="catalog">Catalogue</button>
+      <button role="tab" id="tabShelf" class="tab" aria-selected="false" data-view="shelf">My Shelf <span id="shelfCount" class="badge" hidden>0</span></button>
+    </nav>
+
+    <section id="catalogView" aria-labelledby="tabCatalog">
+      <div class="resultbar">
+        <p id="resultCount" aria-live="polite"></p>
+        <p id="stats" class="muted"></p>
+      </div>
+      <div id="results" class="grid" tabindex="-1"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty__icon" aria-hidden="true">📚</div>
+        <h3>No books found</h3>
+        <p id="emptyMsg">Try a different keyword or clear the filters.</p>
+        <button id="onlineBtn" class="btn" hidden>Search Open Library online</button>
+      </div>
+      <div id="onlineSection" hidden>
+        <h3 class="section-title">Online results <span class="muted">(Open Library – not held by this library)</span></h3>
+        <div id="onlineResults" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="shelfView" hidden aria-labelledby="tabShelf">
+      <h3 class="section-title">Reserved for pickup</h3>
+      <div id="reservedList" class="grid"></div>
+      <p id="reservedEmpty" class="muted empty-line">No active reservations.</p>
+      <h3 class="section-title">Saved books</h3>
+      <div id="savedList" class="grid"></div>
+      <p id="savedEmpty" class="muted empty-line">Tap the bookmark on any book to save it here.</p>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>Central Library · Mon–Sat 8:30 AM – 8:00 PM · Catalogue is cached for offline use.</p>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="dTitle">
+    <div id="detailBody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
